@@ -11,11 +11,15 @@ public class TestAutomaton {
 
     private static String next(String state, char c) {
         return switch (state) {
-            case "S" -> c == 'T' ? "1" : "S";
-            case "1" -> c == 'E' ? "2" : "S";
-            case "2" -> c == 'S' ? "3" : "S";
-            case "3" -> c == 'T' ? "F" : "S";
-            default -> "F";
+            case "1" -> c == 'E' ? "2" : restart(c);
+            case "2" -> c == 'S' ? "3" : restart(c);
+            case "3" -> c == 'T' ? "F" : restart(c);
+            case "F" -> "F";
+            default -> restart(c);
         };
+    }
+
+    private static String restart(char c) {
+        return c == 'T' ? "1" : "S";
     }
 }

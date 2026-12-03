@@ -28,4 +28,17 @@ class TestAutomatonTest {
     void run(String input, String expected) {
         assertEquals(expected, TestAutomaton.run(input));
     }
+
+    @ParameterizedTest
+    @CsvSource({
+            "TTEST",
+            "TETEST",
+            "TESTEST",
+            "abcTTEST",
+            "TETTEST",
+            "TTETEST"
+    })
+    void runWithRepeatedT(String input) {
+        assertEquals("F", TestAutomaton.run(input));
+    }
 }
